@@ -25,10 +25,6 @@ const LogOutIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="nav-icon"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" x2="9" y1="12" y2="12" /></svg>
 );
 
-const LogInIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="nav-icon"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><polyline points="10 17 15 12 10 7" /><line x1="15" x2="3" y1="12" y2="12" /></svg>
-);
-
 
 const Sidebar = () => {
   const dispatch = useDispatch();
@@ -42,6 +38,7 @@ const Sidebar = () => {
   };
 
   const activeKey = location.pathname;
+  const isAdmin = user && user.admin === true;
 
   return (
     <div className="d-flex flex-column flex-shrink-0 p-3 bg-white h-100 shadow-sm" style={{ width: '280px' }}>
@@ -59,14 +56,17 @@ const Sidebar = () => {
           <HomeIcon />
           Dashboard
         </div>
-        <div
-          className={`nav-link d-flex align-items-center gap-2 ${activeKey === '/users' ? 'active' : 'link-dark'}`}
-          onClick={() => navigate('/users')}
-          style={{ cursor: 'pointer' }}
-        >
-          <UsersIcon />
-          User Management
-        </div>
+        {/* Only show User Management if current user is admin */}
+        {isAdmin && (
+          <div
+            className={`nav-link d-flex align-items-center gap-2 ${activeKey === '/users' ? 'active' : 'link-dark'}`}
+            onClick={() => navigate('/users')}
+            style={{ cursor: 'pointer' }}
+          >
+            <UsersIcon />
+            User Management
+          </div>
+        )}
         <div
           className={`nav-link d-flex align-items-center gap-2 ${activeKey === '/profile' ? 'active' : 'link-dark'}`}
           onClick={() => navigate('/profile')}

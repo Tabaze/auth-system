@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { Container, Row, Col, Image, Button, Modal, Form } from 'react-bootstrap';
+import { Container, Row, Col, Image, Button, Form } from 'react-bootstrap';
 import { updateUser } from '../../store/authSlice';
 import './profile.css';
 
@@ -77,6 +77,8 @@ const Profile = () => {
     e.preventDefault();
     setError('');
 
+    let updatedPayload = { ...formData };
+
     // Password validation logic
     if (passwords.newPassword || passwords.currentPassword) {
       if (passwords.currentPassword !== user.MotDePasse) {
@@ -91,11 +93,11 @@ const Profile = () => {
         setError('New password must be at least 6 characters.');
         return;
       }
-      // If validation passes, update the password in formData
-      formData.MotDePasse = passwords.newPassword;
+      // If validation passes, update the password in our payload cleanly
+      updatedPayload = { ...updatedPayload, MotDePasse: passwords.newPassword };
     }
 
-    dispatch(updateUser(formData));
+    dispatch(updateUser(updatedPayload));
     setShowMessage(true);
     setPasswords({ currentPassword: '', newPassword: '', confirmPassword: '' }); // Reset password fields
     setTimeout(() => setShowMessage(false), 3000);
