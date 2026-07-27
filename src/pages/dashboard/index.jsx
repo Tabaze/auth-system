@@ -1,19 +1,10 @@
 import React from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { logout } from '../../store/authSlice';
-import { useNavigate } from 'react-router-dom';
-import { Container, Row, Col, Card, Button } from 'react-bootstrap';
+import { useSelector } from 'react-redux';
+import { Container, Row, Col } from 'react-bootstrap';
 
 
 const Dashboard = () => {
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
   const { user } = useSelector((state) => state.auth);
-
-  const handleLogout = () => {
-    dispatch(logout());
-    navigate('/');
-  };
 
   const displayName = user ? (user.prenom || user.pseudo || "User") : "Guest";
 
@@ -99,9 +90,6 @@ const Dashboard = () => {
                   <small className="text-secondary">{item.action}</small>
                 </div>
               ))}
-            </div>
-            <div className="card-footer bg-white border-0 text-center py-3">
-              <Button variant="link" className="text-decoration-none">View All Activity</Button>
             </div>
           </div>
         </Col>

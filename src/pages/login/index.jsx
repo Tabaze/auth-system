@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { loginUser } from '../../store/authSlice';
 import './style.css';
 
@@ -28,7 +28,8 @@ const LoginPage = () => {
 
     const resultAction = await dispatch(loginUser({
       email: formData.email,
-      password: formData.password
+      password: formData.password,
+      rememberMe: formData.rememberMe
     }));
 
     if (loginUser.fulfilled.match(resultAction)) {
@@ -79,7 +80,7 @@ const LoginPage = () => {
         </div>
         <div className="box-root padding-top--24 flex-flex flex-direction--column" style={{ flexGrow: 1, zIndex: 9 }}>
           <div className="box-root padding-top--48 padding-bottom--24 flex-flex flex-justifyContent--center">
-            <h1><a href="http://blog.stackfindover.com/" rel="dofollow"></a></h1>
+            <h1><a href="#" rel="dofollow"></a></h1>
           </div>
           <div className="formbg-outer">
             <div className="formbg">
@@ -154,7 +155,7 @@ const LoginPage = () => {
               </div>
             </div>
             <div className="footer-link padding-top--24">
-              <span>Don't have an account? <a href="">Sign up</a></span>
+              <span>Don't have an account? <Link to="/register">Sign up</Link></span>
               <div className="listing padding-top--24 padding-bottom--24 flex-flex center-center">
                 <span><a href="#">© Stackfindover</a></span>
                 <span><a href="#">Contact</a></span>
